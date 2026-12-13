@@ -2,7 +2,7 @@ package RestaurantsPackage;
 
 import java.util.Objects;
 
-public class Restaurant {
+public class Restaurant implements Comparable<Restaurant> {
 
     private String name;
     private Integer points;
@@ -36,5 +36,24 @@ public class Restaurant {
                 "name='" + name + '\'' +
                 ", points=" + points +
                 '}';
+    }
+
+
+
+    @Override
+    public int compareTo(Restaurant other) {
+        int result = this.name.compareTo(other.name);
+        if (result != 0) {
+
+            return result;
+        }
+
+        else {
+
+            return Integer.compare(other.points, this.points);
+        }
+
+
+
     }
 }
